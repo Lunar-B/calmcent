@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Calmcent - Miracle Paul Anthony</title>
+  <meta name="description" content="Celebrating the talent, journey, and impact of Afro music star Calmcent (Miracle Paul Anthony)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A84FF'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='20' font-weight='bold' font-family='sans-serif'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .bg-music-player { position:fixed; bottom:90px; right:30px; z-index:998; width:280px; height:158px; border-radius:12px; overflow:hidden; border:1px solid var(--glass-border); box-shadow:0 10px 40px rgba(0,0,0,0.5); opacity:0; visibility:hidden; transform:translateY(20px); transition:opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease; background:var(--dark); }
+    .bg-music-player.open { opacity:1; visibility:visible; transform:translateY(0); }
+    .bg-music-player iframe { width:100%; height:100%; border:none; }
+  </style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo">C</div>
+    <div class="loader-bar"><span></span></div>
+    <p>Calmcent</p>
+  </div>
+</div>
+
+<canvas id="particle-canvas"></canvas>
+
+<div id="confetti-canvas"></div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">C</a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#tribute">Tribute</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#wishes">Wishes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="menu-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-video-wrap">
+      <iframe src="https://www.youtube.com/embed/sKW1YbZr6pU?autoplay=1&mute=1&loop=1&playlist=sKW1YbZr6pU&controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>
+    </div>
+    <img src="assets/images/calm.jpeg" alt="" class="hero-img">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-greeting">Celebrating</p>
+    <h1 class="hero-title">
+      <span class="title-line">Happy Birthday</span>
+      <span class="title-name">Calmcent</span>
+    </h1>
+    <p class="hero-subtitle">Artist &middot; Performer &middot; Songwriter</p>
+    <p class="hero-tagline">Celebrating the talent, journey, and impact of an Afro music star.</p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">Celebrate With Us <i class="fas fa-arrow-right"></i></a>
+      <a href="https://give.paychangu.com/dc-lhlmir" target="_blank" rel="noopener noreferrer" class="btn-primary btn-outline">Send a Gift <i class="fas fa-heart"></i></a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2>About <span class="accent">Calmcent</span></h2>
+      <div class="divider"><i class="fas fa-microphone"></i></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="img-frame">
+          <img src="assets/images/calm.jpeg" alt="Calmcent" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="artist-stats">
+          <div class="stat"><span class="stat-value">10+</span><span class="stat-label">Years Active</span></div>
+          <div class="stat"><span class="stat-value">50+</span><span class="stat-label">Songs</span></div>
+          <div class="stat"><span class="stat-value">1M+</span><span class="stat-label">Streams</span></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>Miracle Paul Anthony <span style="color:var(--gray-light);font-family:var(--font-body);font-weight:400;font-size:1rem">(aka Shabobies)</span></h3>
+        <p>Miracle Paul Anthony, popularly known as <strong>Calmcent</strong>, is an Afro music artist known for his unique sound, creativity, and dedication to music. Through his songs and performances, he continues to inspire fans and build his presence in the music industry.</p>
+        <div class="info-grid">
+          <div class="info-item"><i class="fas fa-music"></i><span><strong>Genre:</strong> Afrobeat, Afrofusion</span></div>
+          <div class="info-item"><i class="fas fa-calendar"></i><span><strong>Active:</strong> 2015 - Present</span></div>
+          <div class="info-item"><i class="fas fa-location-dot"></i><span><strong>Location:</strong> Malawi</span></div>
+          <div class="info-item"><i class="fas fa-cake-candles"></i><span><strong>Birthday:</strong> 10 June</span></div>
+          <div class="info-item"><i class="fas fa-record-vinyl"></i><span><strong>Label:</strong> Independent</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tribute" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2>Birthday <span class="accent">Tribute</span></h2>
+      <div class="divider"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="tribute-grid">
+      <div class="tribute-card highlight">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"We are so proud of the man and artist you've become. May God continue to bless your talent. Love you always."</p>
+        <div class="tribute-author"><span>— Mum & Dad</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Happy Birthday Calmcent! You're not just an artist, you're a movement. Keep shining and inspiring the world. From all of us at Lunar Corp — we believe in you!"</p>
+        <div class="tribute-author"><span>— Collins Salagi (LB), CEO Lunar Corp</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Big congratulations bro! Your talent is unmatched. Keep pushing forward and making us proud. Happy birthday!"</p>
+        <div class="tribute-author"><span>— Pius Makawa (Paipai)</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Your music brings so much joy. Wishing you nothing but the best on your special day and always. Happy Birthday Calmcent!"</p>
+        <div class="tribute-author"><span>— Biatta & Doreen</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Keep doing what you love. Your journey is just beginning and the best is yet to come. Happy birthday from all your fans!"</p>
+        <div class="tribute-author"><span>— Grace Kalambo & Ruesoul</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Happy Birthday Calmcent! Your dedication to your craft is inspiring. The future is bright — keep going!"</p>
+        <div class="tribute-author"><span>— Promise Jali</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Much love and respect! Your music vibes with the soul. Wishing you a fantastic birthday and a year of greatness."</p>
+        <div class="tribute-author"><span>— Goody & Alfred Wakudyanaye</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Celebrating you today and always. Your gift of music touches so many lives. Happy Birthday, Calmcent!"</p>
+        <div class="tribute-author"><span>— Palmer, Mustapha & CJ</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"May your day be filled with joy and your year with success. God's richest blessings on your life and music career."</p>
+        <div class="tribute-author"><span>— Father Mustapha & Father Chitsonga</span></div>
+      </div>
+      <div class="tribute-card">
+        <div class="tribute-icon"><i class="fas fa-quote-right"></i></div>
+        <p>"Happy Birthday! Your music is fire and your spirit is unmatched. Keep representing Malawi to the world!"</p>
+        <div class="tribute-author"><span>— Wiwah</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="music" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2>Music <span class="accent">Showcase</span></h2>
+      <div class="divider"><i class="fas fa-headphones"></i></div>
+    </div>
+    <div class="music-grid">
+      <div class="music-card">
+        <div class="music-art">
+          <img src="https://img.youtube.com/vi/sKW1YbZr6pU/hqdefault.jpg" alt="Block Letters" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div class="music-info">
+          <h4>Block Letters</h4>
+          <p>Latest Single</p>
+          <div class="music-links">
+            <a href="https://youtu.be/sKW1YbZr6pU" target="_blank" rel="noopener noreferrer" class="platform-link"><i class="fab fa-youtube"></i> Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="music-card">
+        <div class="music-art">
+          <img src="https://img.youtube.com/vi/shl49JVjetc/hqdefault.jpg" alt="Music Videos" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div class="music-info">
+          <h4>Music Videos</h4>
+          <p>Watch Now</p>
+          <div class="music-links">
+            <a href="https://youtube.com/@calmcent-cu2ed" target="_blank" rel="noopener noreferrer" class="platform-link"><i class="fab fa-youtube"></i> YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="music-card">
+        <div class="music-art">
+          <img src="assets/images/gallery-7.jpeg" alt="Upcoming Release" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div class="music-info">
+          <h4>Upcoming Release</h4>
+          <p>Stay Tuned</p>
+          <div class="music-links">
+            <a href="https://youtube.com/@calmcent-cu2ed" target="_blank" rel="noopener noreferrer" class="platform-link"><i class="fab fa-youtube"></i> YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2>Photo <span class="accent">Gallery</span></h2>
+      <div class="divider"><i class="fas fa-camera"></i></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="assets/images/gallery-1.jpeg" alt="Performance" class="gallery-img" style="object-fit:cover">
+        <div class="gallery-overlay"><span>Stage Performance</span></div>
+      </div>
+      <div class="gallery-item tall">
+        <img src="assets/images/gallery-2.jpeg" alt="Studio" class="gallery-img" style="object-fit:cover">
+        <div class="gallery-overlay"><span>Studio Session</span></div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="assets/images/gallery-3.jpeg" alt="Event" class="gallery-img" style="object-fit:cover">
+        <div class="gallery-overlay"><span>Live Event</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/gallery-4.jpeg" alt="Portrait" class="gallery-img" style="object-fit:cover">
+        <div class="gallery-overlay"><span>Portrait</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/gallery-5.jpeg" alt="Recording" class="gallery-img" style="object-fit:cover">
+        <div class="gallery-overlay"><span>Recording Session</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/gallery-6.jpeg" alt="Award Night" class="gallery-img" style="object-fit:cover">
+        <div class="gallery-overlay"><span>Award Night</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2>Achievements <span class="accent">Timeline</span></h2>
+      <div class="divider"><i class="fas fa-trophy"></i></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2015</span>
+          <h4>Music Career Begins</h4>
+          <p>Started his musical journey with a passion for Afrobeat and storytelling.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2017</span>
+          <h4>First Single Release</h4>
+          <p>Dropped debut single that gained traction and introduced his sound to the world.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2019</span>
+          <h4>Major Performances</h4>
+          <p>Performed at notable events and venues, captivating audiences with his stage presence.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2021</span>
+          <h4>Awards & Recognition</h4>
+          <p>Received nominations and awards recognizing his talent and contribution to Afro music.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2024</span>
+          <h4>Recent Projects</h4>
+          <p>New music, collaborations, and exciting projects that push creative boundaries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wishes" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <h2>Birthday <span class="accent">Wishes</span></h2>
+      <div class="divider"><i class="fas fa-message"></i></div>
+    </div>
+    <div class="wishes-layout">
+      <div class="wishes-form-container">
+        <div class="glass-card">
+          <h3>Leave Your Wish</h3>
+          <form id="wish-form">
+            <div class="form-group">
+              <input type="text" id="wish-name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <textarea id="wish-message" rows="4" placeholder="Your Birthday Message for Calmcent..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-paper-plane"></i> Send Wish
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="wishes-display">
+        <div class="wish-item">
+          <div class="wish-avatar"><span>M</span></div>
+          <div class="wish-body">
+            <strong>Mum & Dad</strong>
+            <p>We are so proud of you, son. May God continue to bless your talent and your journey. Happy Birthday!</p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-avatar"><span>C</span></div>
+          <div class="wish-body">
+            <strong>Collins Salagi (LB)</strong>
+            <p>Happy Birthday Calmcent! You're a star and the whole Lunar Corp family is behind you. Keep shining big bro!</p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-avatar"><span>P</span></div>
+          <div class="wish-body">
+            <strong>Pius Makawa (Paipai)</strong>
+            <p>Happy birthday my guy! Your music is fire and your future is even brighter. Let's go!</p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-avatar"><span>G</span></div>
+          <div class="wish-body">
+            <strong>Grace Kalambo</strong>
+            <p>Wishing you a fantastic birthday! Your music brings so much joy. Keep doing what you love!</p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-avatar"><span>P</span></div>
+          <div class="wish-body">
+            <strong>Promise Jali</strong>
+            <p>Happy Birthday Calmcent! Keep making us proud. The sky is just the starting point!</p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-avatar"><span>B</span></div>
+          <div class="wish-body">
+            <strong>Biatta & Doreen</strong>
+            <p>Happy Birthday! Your music is everything. Stay blessed and keep winning!</p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-avatar"><span>G</span></div>
+          <div class="wish-body">
+            <strong>Goody & Alfred</strong>
+            <p>Much love and respect! Wishing you a blessed birthday and a year full of success.</p>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-avatar"><span>R</span></div>
+          <div class="wish-body">
+            <strong>Ruesoul</strong>
+            <p>Happy birthday to a real one! Your vibe is unmatched. Keep building the dream!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video-messages" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <h2>Video <span class="accent">Messages</span></h2>
+      <div class="divider"><i class="fas fa-video"></i></div>
+    </div>
+    <p class="section-subtitle">Studio sessions, moments, and fan birthday wishes</p>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/shl49JVjetc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/JTdH3D-y7GU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/54TU8Karvqg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="support" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">08</span>
+      <h2>Support <span class="accent">Calmcent</span></h2>
+      <div class="divider"><i class="fas fa-gift"></i></div>
+    </div>
+    <p class="section-subtitle">Celebrate by supporting the artist — every contribution fuels the music.</p>
+    <div class="support-wrap">
+      <a href="https://give.paychangu.com/dc-lhlmir" target="_blank" rel="noopener noreferrer" class="btn-primary support-btn">
+        <i class="fas fa-heart"></i> Send a Gift via PayChangu
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">09</span>
+      <h2>Stay <span class="accent">Connected</span></h2>
+      <div class="divider"><i class="fas fa-share-nodes"></i></div>
+    </div>
+    <p class="section-subtitle">Follow Calmcent on social media for the latest updates, music, and more.</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/shabobies.anthony" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+
+      <a href="https://vm.tiktok.com/ZS9jJwtKRDPUC-9gPLg/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="https://youtube.com/@calmcent-cu2ed" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+
+    </div>
+    <div class="whatsapp-section">
+      <h3><i class="fab fa-whatsapp"></i> Contact on WhatsApp</h3>
+      <div class="whatsapp-numbers">
+        <a href="https://wa.me/265889365886" target="_blank" rel="noopener noreferrer" class="whatsapp-link">+265 889 36 58 86</a>
+        <a href="https://wa.me/265990933444" target="_blank" rel="noopener noreferrer" class="whatsapp-link">+265 990 93 34 44</a>
+        <a href="https://wa.me/265886021015" target="_blank" rel="noopener noreferrer" class="whatsapp-link">+265 886 02 10 15</a>
+      </div>
+    </div>
+    <div class="whatsapp-section">
+      <h3><i class="fas fa-envelope"></i> Send a Message</h3>
+      <form action="https://formsubmit.co/calmcent1@gmail.com" method="POST" class="contact-form">
+        <input type="hidden" name="_subject" value="New message from Calmcent website">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="3" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn-primary" style="opacity:1;animation:none;align-self:center">
+          <i class="fas fa-paper-plane"></i> Send
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-quote">
+      <i class="fas fa-quote-left"></i>
+      <blockquote>"Keep shining. Keep inspiring. Keep making great music."</blockquote>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Calmcent. All rights reserved. | Made with <i class="fas fa-heart accent"></i> for the fans</p>
+    </div>
+  </div>
+</footer>
+
+<div class="bg-music-player" id="bg-music-player">
+  <iframe id="bg-music-iframe" src="https://www.youtube.com/embed/sKW1YbZr6pU?enablejsapi=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
+
+<button id="music-toggle" class="music-btn" aria-label="Toggle Music" title="Now Playing: Block Letters">
+  <i class="fas fa-music"></i>
+</button>
+
+<button id="back-to-top" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
